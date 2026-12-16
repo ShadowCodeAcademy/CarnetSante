@@ -1,0 +1,13 @@
+== Jeu de répliques rs0 ==
+mongo1:27017           PRIMARY    santé=1.0
+mongo2:27017           SECONDARY  santé=1.0
+mongo3:27017           SECONDARY  santé=1.0
+
+== Volumes ==
+patients                   50004
+paquets de consultations   195000
+centres                    12
+vaccins                    6
+personnel                  36
+rendez-vous                4008
+audits                     20036

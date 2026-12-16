@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/*.json
+data/*.csv
+mongo.key
+frontend/
+carnet sante.zip

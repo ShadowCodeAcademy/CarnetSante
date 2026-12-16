@@ -1,0 +1,10 @@
+| Requête | Moment | Plan | Docs examinés | Clés examinées | Retournés | ms |
+|---|---|---|---|---|---|---|
+| Q1 patients par nom (préfixe) | avant index | COLLSCAN | 50004 | 0 | 404 | 86 |
+| Q1 patients par nom (préfixe) | après index | IXSCAN | 404 | 405 | 404 | 2 |
+| Doublon patient par téléphone | avant index | COLLSCAN | 50004 | 0 | 0 | 35 |
+| Doublon patient par téléphone | après index | IXSCAN | 0 | 0 | 0 | 0 |
+| Q2 consultations d'un patient | avant index | COLLSCAN | 100000 | 0 | 2 | 64 |
+| Q2 consultations d'un patient | après index | IXSCAN | 2 | 2 | 2 | 0 |
+| Q5 historique d'audit d'un patient | avant index | COLLSCAN | 10040 | 0 | 28 | 11 |
+| Q5 historique d'audit d'un patient | après index | IXSCAN | 28 | 28 | 28 | 0 |

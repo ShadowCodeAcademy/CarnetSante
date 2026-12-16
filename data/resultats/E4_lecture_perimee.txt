@@ -1,0 +1,3 @@
+== Lecture sur secondaire juste après une écriture ==
+A. w=1, readConcern local, sans session      lectures périmées :  69/100   latence lecture moy. :    2.9 ms
+B. w=majority, majority, session causale     lectures périmées :   0/100   latence lecture moy. :    2.0 ms

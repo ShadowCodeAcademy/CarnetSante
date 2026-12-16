@@ -1,0 +1,86 @@
+services:
+  # service au début pour créer la clé si absente
+  mongo-key-init:
+    image: alpine:latest
+    volumes:
+      - mongo_keys:/keys
+    command: >
+      sh -c "if [ ! -f /keys/mongo.key ]; then
+        head -c 756 /dev/urandom | base64 > /keys/mongo.key &&
+        chmod 400 /keys/mongo.key &&
+        chown 999:999 /keys/mongo.key;
+      fi"
+
+  mongo1:
+    image: mongo:latest
+    depends_on:
+      mongo-key-init:
+        condition: service_completed_successfully
+    command: ["mongod", "--replSet", "rs0", "--keyFile", "/keys/mongo.key", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_ROOT_USER: ${MONGO_ROOT_USER}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_APP_USER: ${MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD}
+      MONGO_DB: ${MONGO_DB}
+    volumes:
+      - mongo1_data:/data/db
+      - mongo_keys:/keys:ro
+      - ./scripts:/scripts:ro
+
+  mongo2:
+    image: mongo:latest
+    depends_on:
+      mongo-key-init:
+        condition: service_completed_successfully
+    command: ["mongod", "--replSet", "rs0", "--keyFile", "/keys/mongo.key", "--bind_ip_all"]
+    ports:
+      - "127.0.0.2:27017:27017"
+    volumes:
+      - mongo2_data:/data/db
+      - mongo_keys:/keys:ro
+
+  mongo3:
+    image: mongo:latest
+    depends_on:
+      mongo-key-init:
+        condition: service_completed_successfully
+    command: ["mongod", "--replSet", "rs0", "--keyFile", "/keys/mongo.key", "--bind_ip_all"]
+    ports:
+      - "127.0.0.3:27017:27017"
+    volumes:
+      - mongo3_data:/data/db
+      - mongo_keys:/keys:ro
+
+  redis:
+    image: redis:latest
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URI: mongodb://${MONGO_APP_USER}:${MONGO_APP_PASSWORD}@mongo1:27017,mongo2:27017,mongo3:27017/${MONGO_DB}?replicaSet=rs0&authSource=admin
+      MONGO_DB: ${MONGO_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./scripts:/app/scripts
+      - ./tests:/app/tests
+
+volumes:
+  mongo1_data:
+  mongo2_data:
+  mongo3_data:
+  redis_data:
+  mongo_keys:

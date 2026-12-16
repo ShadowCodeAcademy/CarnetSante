@@ -1,0 +1,48 @@
+=== PREUVE REJET $jsonSchema (F5) ===
+Code erreur : 121
+Détails     : {
+    "failingDocumentId": ObjectId("6b16253c6eca68c33b3869b4"),
+    "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+            {
+                "operatorName": "properties",
+                "propertiesNotSatisfied": [
+                    {
+                        "propertyName": "sexe",
+                        "details": [
+                            {
+                                "operatorName": "enum",
+                                "specifiedAs": {
+                                    "enum": ["M", "F"]
+                                },
+                                "reason": "value was not found in enum",
+                                "consideredValue": "Male"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "operatorName": "required",
+                "specifiedAs": {
+                    "required": [
+                        "nom",
+                        "prenom",
+                        "dateNaissance",
+                        "sexe",
+                        "creePar",
+                        "centre",
+                        "aire"
+                    ]
+                },
+                "missingProperties": [
+                    "aire",
+                    "centre",
+                    "creePar",
+                    "dateNaissance"
+                ]
+            }
+        ]
+    }
+}

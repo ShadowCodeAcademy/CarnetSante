@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+plugins: anyio-4.16.0, Faker-40.63.0
+collecting ... collected 8 items
+
+tests/test_api.py::test_01_validation_json_schema 
+  [F5] Rejet MongoDB confirmé (code 121) : sexe='X' refusé par $jsonSchema
+PASSED
+tests/test_api.py::test_02_roles_et_confidentialite 
+  [F4/A1] Patient PAT-587AE319 créé par Accueil (Médecin bloqué HTTP 403)
+          Champs vus par Accueil : ['_id', 'nom', 'prenom', 'sexe', 'dateNaissance', 'dateCreation', 'creePar', 'centre', 'aire', 'groupeSanguin', 'telephone']
+          Données médicales vues par Médecin : antecedents=['asthme'], vaccinsAFaire=[{'_id': 'VAC-BCG', 'nom': 'BCG', 'maladieCible': 'tuberculose'}, {'_id': 'VAC-POLIO', 'nom': 'VPO', 'maladieCible': 'polio'}, {'_id': 'VAC-TETANOS', 'nom': 'VAT', 'maladieCible': 'tetanos'}, {'_id': 'VAC-ROUGEOLE', 'nom': 'VAR', 'maladieCible': 'rougeole'}, {'_id': 'VAC-FJAUNE', 'nom': 'VAA', 'maladieCible': 'fievre_jaune'}, {'_id': 'VAC-HEPB', 'nom': 'VHB', 'maladieCible': 'hepatite_b'}]
+PASSED
+tests/test_api.py::test_03_vaccination_par_dose_sans_doublon 
+  [E4] Patient PAT-000001 : Dose 1 -> HTTP 201 | Doublon Dose 1 -> HTTP 409 | Dose 2 -> HTTP 201
+PASSED
+tests/test_api.py::test_04_file_redis_priorisee_et_prise_en_charge 
+  [F3/A4] File Redis (source=redis) : Urgent (RDV-20261207-044008-0003) classé en pos #1 avant Normal (RDV-20261207-044008-0002) en pos #6
+          Prise en charge RDV-20261207-044008-0003 : statut='en_cours', attenteMinutes=0.0
+PASSED
+tests/test_api.py::test_05_audit_et_analytique 
+  [A5] Audit PAT-000001 : 20 entrées trouvées (dernière : {'patient': 'PAT-000001', 'date': '2026-12-07T04:40:07.980000+00:00', 'action': 'modification', 'utilisateur': {'id': 'PER-002', 'nom': 'LAURENT Nicole', 'role': 'infirmier'}})
+  [E6] /stats/pathologies-par-mois (2.04s) -> [{'total': 3094, 'pathologie': 'typhoide', 'mois': '2025-01'}, {'total': 3036, 'pathologie': 'bronchite', 'mois': '2025-01'}]
+  [E6] /stats/couverture-vaccinale?maladie=polio (0.35s) -> {'maladie': 'polio', 'aires': [{'patients': 50004, 'vaccines': 16612, 'aire': 'AIR-NGD', 'taux': 33.2}]}
+  [E6] /stats/attente-par-centre (0.03s) -> [{'rendezVous': 159, 'centre': 'CTR-12', 'attenteMoyenne': 37.7}, {'rendezVous': 160, 'centre': 'CTR-06', 'attenteMoyenne': 37.6}]
+  [E6] /stats/acces-par-utilisateur (0.04s) -> [{'total': 124, 'utilisateur': 'PER-001', 'role': 'medecin', 'action': 'modification'}, {'total': 117, 'utilisateur': 'PER-026', 'role': 'infirmier', 'action': 'modification'}]
+  [E6] /stats/consultations-par-centre (31.02s) -> [{'totalConsultations': 41169, 'horsCentreOrigine': 7884, 'centre': 'CTR-01', 'partHorsCentrePct': 19.2}, {'totalConsultations': 41751, 'horsCentreOrigine': 7636, 'centre': 'CTR-02', 'partHorsCentrePct': 18.3}]
+PASSED
+tests/test_concurrence.py::test_probleme_mise_a_jour_perdue_sans_version notes finales (sans version) : initial | ajout-B
+PASSED
+tests/test_concurrence.py::test_correction_verrou_optimiste_mongo PASSED
+tests/test_concurrence.py::test_api_409_sur_version_obsolete codes HTTP : [200, 409]
+PASSED
+
+============================== 8 passed in 35.08s ==============================

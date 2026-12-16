@@ -1,0 +1,6 @@
+== Arrêt du primaire sous charge (w=1) ==
+primaire arrêté               : mongo1:27017 (carnetsante-p02-mongo1-1)
+écritures tentées             : 1166 (acquittées 1126, échouées 40)
+indisponibilité en écriture   : 19.6 s
+acquittées puis PERDUES       : 1 [1077]
+jeu de répliques reconstitué  : oui
